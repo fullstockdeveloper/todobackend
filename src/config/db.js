@@ -2,10 +2,8 @@ import mongoose from "mongoose";
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(
-      "mongodb+srv://marth:h1OVoRIRmxxnZ4lm@hcl.t2slkiy.mongodb.net/todoapp"
-    );
-    console.log("MongoDB Atlas Connected ✅");
+    const conn = await mongoose.connect(process.env.MONGO_URI);
+    console.log(`MongoDB Connected: ${conn.connection.host} ✅`);
   } catch (error) {
     console.error("DB Error:", error.message);
     process.exit(1);
